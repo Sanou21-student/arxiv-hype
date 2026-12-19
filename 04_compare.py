@@ -48,12 +48,13 @@ if __name__ == "__main__":
     df = pred.merge(hand, on=["id", "sentence"], how="left")
     lab = df[df["label"].notna()].copy()
     lab["label"] = lab["label"].astype(int)
-    lab["word count"] = 1       # counting treats every word as hype
+    lab["always hype"] = 1      # this is what the word count assumes
+    lab["never hype"] = 0       # the simplest alternative
     print("Labelled sentences:", len(lab))
 
     print("\nHow well does each method match the hand labels?")
     for name, group in [("All", lab)] + list(lab.groupby("field")):
-        for method in ["word count", "classifier"]:
+        for method in ["always hype", "never hype", "classifier"]:
             s = scores(group["label"], group[method])
             print(name, "|", method, "|",
                   {k: round(float(v), 2) for k, v in s.items()})

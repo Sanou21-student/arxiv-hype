@@ -2,7 +2,10 @@
 # Input:  label files, data/sample.csv, data/predictions.csv, data/to_label.csv,
 #         data/field_words.csv
 
+import os
+
 import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score
 
 
 def read_labels(name):
@@ -60,3 +63,26 @@ if __name__ == "__main__":
     has = sample["text"].str.contains("state-of-the-art|state of the art",
                                       case=False)
     print(has.groupby(sample["field"]).mean().round(3))
+
+    print("\nSimple rule: only 'novel' is hype, everything else is not")
+    lab = final.merge(key, on="nr")
+    rule = (lab["word"] == "novel").astype(int)
+    print("accuracy", round(accuracy_score(lab["label"], rule), 2),
+          "macro F1", round(f1_score(lab["label"], rule, average="macro"), 2))
+
+    if os.path.exists("data/adapted_predictions.csv"):   # made by script 07
+        adapted = pd.read_csv("data/adapted_predictions.csv")
+        rest = adapted[adapted["word"] != "novel"]
+        groups = [("All", adapted), ("Without novel", rest)]
+        groups += list(adapted.groupby("field"))
+        print("\nRetraining, average of three random starts")
+        for group_name, g in groups:
+            print(group_name, "| never hype | accuracy",
+                  round((g["label"] == 0).mean(), 3))
+            for name in ["Batalo only", "Batalo + arXiv"]:
+                runs = [g[f"{name} {s}"] for s in [1, 2, 3]]
+                acc = sum(accuracy_score(g["label"], r) for r in runs) / 3
+                f1 = sum(f1_score(g["label"], r, average="macro")
+                         for r in runs) / 3
+                print(group_name, "|", name, "| accuracy", round(acc, 3),
+                      "macro F1", round(f1, 3))
