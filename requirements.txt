@@ -1,0 +1,9 @@
+pandas
+openpyxl
+spacy
+torch
+transformers
+scikit-learn
+matplotlib
+datasets
+kagglehub
