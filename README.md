@@ -42,4 +42,4 @@ GPU. The outputs of both are included, so you can start from script 04.
 - Training data: Batalo et al. (2026), `hype-busters/eacl2026-hype-dataset`
   on GitHub, under its own licence. Script 03 downloads it directly.
 
-Parts of the code were written with help from AI. See the declaration in the paper.
+The code was written with help from Claude (Anthropic). See the declaration in the paper.
