@@ -20,6 +20,7 @@ Install the packages, then run the scripts in order from this folder:
 | `04_compare.py` | Compares word count, classifier and hand labels | `data/results.csv` |
 | `05_figure.py` | Draws Figure 1 | `figure1.png` |
 | `06_checks.py` | Labeller agreement and robustness checks | Printed |
+| `07_adapt_classifier.py` | Tests whether adding our labels to the training data helps (needs a GPU) | `data/adapted_predictions.csv` |
 
 Script 01 downloads several GB, and script 03 takes about 45 minutes without a
 GPU. The outputs of both are included, so you can start from script 04.
